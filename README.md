@@ -69,7 +69,7 @@ border, add a Shopware tax rule so non-Canadian addresses are taxed at 0%.
 
 Shopware identifies this plugin as `InoceanTaxProviderCA` after the rename.
 Before switching an existing installation, migrate its plugin registration,
-the `InoceanSalesTaxesCanada.config.*` settings (including sales-channel
+the `InoceanTaxProviderCA.config.*` settings (including sales-channel
 overrides), and the stored tax provider identifier to the new plugin name and
 namespace. Preserve the existing tax provider and rule IDs. Test the migration
 in staging before deploying the renamed plugin.

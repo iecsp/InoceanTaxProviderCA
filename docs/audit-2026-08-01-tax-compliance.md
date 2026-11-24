@@ -1,4 +1,4 @@
-# InoceanSalesTaxesCanada 代码审查报告
+# InoceanTaxProviderCA 代码审查报告
 
 **日期**：2026-08-01
 **版本**：composer.json `1.0.6`（README 自称 1.0.2，已不一致）
@@ -69,7 +69,7 @@
 ### 部署注意
 
 - **后端先于前端**；管理端 bundle 已随代码提交，无需再次编译。
-- 新增配置项 **Federal GST** 需要执行 `bin/console plugin:update InoceanSalesTaxesCanada` 才会写入默认值 5；未执行时代码会回退到 `Constants::FEDERAL_GST_RATE`（同样是 5），功能不受影响。
+- 新增配置项 **Federal GST** 需要执行 `bin/console plugin:update InoceanTaxProviderCA` 才会写入默认值 5；未执行时代码会回退到 `Constants::FEDERAL_GST_RATE`（同样是 5），功能不受影响。
 - 本次未推送远端。
 
 ---
@@ -102,7 +102,7 @@
 | 插件配置已完整落库，`TaxDecimals=2`、`TaxQstQC=9.975` | `system_config` 查询，23 个 key 齐全 |
 | `taxName` 扩展**能**存进 `order_line_item.price` JSON | 真实订单行：`"extensions":{"taxName":{"name":"GST"}}` |
 | 税额计算结果正确 | BC 商品 129.99 → GST 6.50 / PST 9.10；GST-only 13.00 → 0.65；Tip → TAX-FREE 0；促销 -1.60 → GST -0.08 |
-| 单测 8/8 通过 | `docker exec shopware-app php vendor/bin/phpunit -c custom/plugins/InoceanSalesTaxesCanada/phpunit.xml.dist` |
+| 单测 8/8 通过 | `docker exec shopware-app php vendor/bin/phpunit -c custom/plugins/InoceanTaxProviderCA/phpunit.xml.dist` |
 | 运费税分支**线上从未被执行过** | `order_line_item` 中 `inoceanShippingTaxInfo` 记录数 = 0 |
 
 **需要线上验证（本报告未实测）：**
@@ -290,7 +290,7 @@ if (canada && canada.length > 0) {
 **位置**：`TaxConfigService.php:87-90`
 
 ```php
-return (int) $this->systemConfigService->get('InoceanSalesTaxesCanada.config.TaxDecimals', $salesChannelId);
+return (int) $this->systemConfigService->get('InoceanTaxProviderCA.config.TaxDecimals', $salesChannelId);
 ```
 
 配置被清空 → `get()` 返回 `null` → `(int) null = 0` → 所有税额 `round($x, 0)`。`CanadaTaxProvider.php:39` 的 `?? 2` 是死代码（返回类型已是 `int`，永不为 null），作者意图的兜底不存在。
@@ -385,8 +385,8 @@ public function add($element): void { $this->elements[] = $element; }   // 核�
 | S3-3 | `CanadaTaxProvider.php:38,39` | `?? 1` / `?? 2` 死代码，返回类型已是 `bool`/`int`。见 S2-2，症状是"没有下限保护"而非本身有害 |
 | S3-4 | `services.xml` | `PromotionTaxApportioner` 未注册为服务，靠构造函数 `new` 兜底 —— 不可替换、不可注入 mock |
 | S3-5 | `CanadaTaxProvider.php:63,133` | TAX-FREE 行会产生一条 `TAX-FREE 0%` 的 `CalculatedTax` 进入购物车汇总集合（模板靠 `taxRate != 0` 过滤）。"用一条 0 税表达无税"可接受，但污染汇总 |
-| S3-6 | `InoceanSalesTaxesCanada.php:117-127` | install 逐条 `create()`，无 `update()` / 无 Migration —— 后续新增税档、改税率、修 Bug **无法下发到已安装站点** |
-| S3-7 | `InoceanSalesTaxesCanada.php:88` | 规则 ID 固定，商家可在后台删除该 rule；删除后 `availabilityRuleId` 悬空，核心把 `NULL` 当"全渠道可用"，provider 会对所有渠道运行（幸好有国家判断兜底） |
+| S3-6 | `InoceanTaxProviderCA.php:117-127` | install 逐条 `create()`，无 `update()` / 无 Migration —— 后续新增税档、改税率、修 Bug **无法下发到已安装站点** |
+| S3-7 | `InoceanTaxProviderCA.php:88` | 规则 ID 固定，商家可在后台删除该 rule；删除后 `availabilityRuleId` 悬空，核心把 `NULL` 当"全渠道可用"，provider 会对所有渠道运行（幸好有国家判断兜底） |
 | S3-8 | 全插件 | **零日志**。"非 CA 提前返回""省份识别失败""某档税率为 0 被丢弃"全部静默。合规系统至少应有 warning 级审计日志 |
 | S3-9 | 4 个 snippet 文件 + 全部模板 + admin | snippet key 拼写错误 `salseTaxCanada`（sales → salse），已固化，改动成本随时间递增 |
 | S3-10 | 仓库 | `.DS_Store`（5 个）、`.phpunit.cache/test-results` 已被跟踪；`.gitignore` 虽列了 `.DS_Store` 但文件已入库 |
@@ -404,7 +404,7 @@ public function add($element): void { $this->elements[] = $element; }   // 核�
 ### 现状
 
 ```
-docker exec shopware-app php vendor/bin/phpunit -c custom/plugins/InoceanSalesTaxesCanada/phpunit.xml.dist
+docker exec shopware-app php vendor/bin/phpunit -c custom/plugins/InoceanTaxProviderCA/phpunit.xml.dist
 → OK (8 tests, 13 assertions)
 ```
 
