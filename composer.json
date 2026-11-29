@@ -6,22 +6,27 @@
   "license": "MIT",
   "authors": [
     {
-      "name": "Inocean Technology (iecsp.com)",
+      "name": "Maginut Inc.",
+      "homepage": "https://iecsp.com",
       "email": "iecsp.com@gmail.com"
     }
   ],
+  "homepage": "https://iecsp.com",
   "require": {
     "shopware/core": "~6.6.0 || ~6.7.0"
   },
   "extra": {
     "shopware-plugin-class": "InoceanTaxProviderCA\\InoceanTaxProviderCA",
     "plugin-icon": "src/Resources/config/plugin.png",
-    "copyright": "(c) by Inocean Technology (iecsp.com)",
+    "copyright": "(c) by Maginut Inc.",
     "label": {
       "en-GB": "Inocean Tax Provider (CA)",
       "en-US": "Inocean Tax Provider (CA)",
       "de-DE": "Inocean Tax Provider (CA)",
       "fr-FR": "Inocean Tax Provider (CA)"
+    },
+    "manufacturerLink": {
+      "en-GB": "https://iecsp.com"
     }
   },
   "autoload": {
