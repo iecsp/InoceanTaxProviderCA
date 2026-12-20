@@ -1,13 +1,13 @@
 {
   "base": "/bundles/inoceantaxproviderca/administration/",
   "entryPoints": {
-    "inocean-tax-provider-ca": {
+    "inocean-tax-provider-c-a": {
       "css": [
-        "/bundles/inoceantaxproviderca/administration/assets/inocean-tax-provider-ca-CvlTUI7k.css"
+        "/bundles/inoceantaxproviderca/administration/assets/inocean-tax-provider-c-a-CvlTUI7k.css"
       ],
       "dynamic": [],
       "js": [
-        "/bundles/inoceantaxproviderca/administration/assets/inocean-tax-provider-ca-wlC1AWhk.js"
+        "/bundles/inoceantaxproviderca/administration/assets/inocean-tax-provider-c-a-Q_dmuKHe.js"
       ],
       "legacy": false,
       "preload": []

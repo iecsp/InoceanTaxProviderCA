@@ -1,7 +1,7 @@
 {
   "name": "inocean/tax-provider-ca",
   "description": "This plugin implements different tax rates for Canada based on provinces, including multiple tax rates.",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "type": "shopware-platform-plugin",
   "license": "MIT",
   "authors": [
