@@ -7,11 +7,11 @@
   "authors": [
     {
       "name": "Maginut Inc.",
-      "homepage": "https://iecsp.com",
-      "email": "iecsp.com@gmail.com"
+      "homepage": "https://manzuo.ca",
+      "email": "info@maginut.com"
     }
   ],
-  "homepage": "https://iecsp.com",
+  "homepage": "https://manzuo.ca",
   "require": {
     "shopware/core": "~6.6.0 || ~6.7.0"
   },
@@ -26,7 +26,7 @@
       "fr-FR": "Inocean Tax Provider (CA)"
     },
     "manufacturerLink": {
-      "en-GB": "https://iecsp.com"
+      "en-GB": "https://manzuo.ca"
     }
   },
   "autoload": {

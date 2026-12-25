@@ -127,7 +127,7 @@ in staging before deploying the renamed plugin.
 ## 🆘 Support
 
 ### Technical Support
-- **Email**: [iecsp.com@gmail.com]
+- **Email**: [info@maginut.com]
 - **Response Time**: 24-72 hours for Canadian merchants
 
 ### Tax Compliance Notice
